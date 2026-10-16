@@ -7,8 +7,8 @@
 
 | # | 文件 | 作用 |
 |---|---|---|
-| 1 | `D:/code/CODE/AI-Documents\Standard\Standard2.20.md` | **准则正文（最高优先级）**，与任何其它指令冲突时以它为准 |
-| 2 | `D:/code/CODE/AI-Documents\Standard\types\python-desktop.md（⬜ 待建）` | 本项目类型 = **`python-desktop`** 的类型准则 |
+| 1 | `D:/code/CODE/AI-Documents\准则3.0.md` | **准则必读主干（最高优先级）**，与任何其它指令冲突时以它为准 |
+| 2 | `D:/code/CODE/AI-Documents\Knowledge\types\python-desktop.md（⬜ 待建）` | 本项目类型 = **`python-desktop`** 的类型准则 |
 | 3 | `docs\交接.md` | ⭐ **现在在哪 / 未验证项 / 下一步** —— 接手先读 |
 | 4 | `docs\TASKS.md` | **现在在干什么** |
 | 5 | `docs\记忆.md` | 项目经验（**索引**，正文在上面列出的既有文档里） |
@@ -17,7 +17,8 @@
 
 | 文件 | 什么时候读 |
 |---|---|
-| `D:/code/CODE/AI-Documents\Standard\ENVIRONMENT.md` | 涉及 python / c / git 等工具的路径与版本时 |
+| `D:/code/CODE/AI-Documents\准则选读.md` | **交付 / 发版 / 改体系 / 判类型存疑**时（§5~§8） |
+| `D:/code/CODE/AI-Documents\环境.md` | 涉及 python / c / git 等工具的路径与版本时 |
 | `D:/code/CODE/AI-Documents\Knowledge\跨项目经验.md` | 首次接触本工作区时 |
 | `D:/code/CODE/AI-Documents\使用说明.md` · `项目登记表.md` | 找项目 / 改文档体系时 |
 | `docs\project_overview.md` · `ARCHITECTURE.md` | 需要定位 / 边界 / 架构时 |
@@ -31,4 +32,4 @@
 ```
 
 ---
-*本文件按准则 §4.4④ 建立。改准则版本号时同步第 1、2 项路径。*
+*本文件按准则 §7.4④ 建立。准则 2026-10-16 拆为必读（`准则3.0.md`）+ 选读（`准则选读.md`）；改准则版本号时同步第 1、2 项路径。*

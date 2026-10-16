@@ -1,6 +1,6 @@
 # TASKS.md JM-Lite-Windows · 任务文档
 
-> CHANGELOG 记「已发生的发布」，本文件记「事情的当前状态」。模板见 `D:/code/CODE/AI-Documents\Standard\TASKS1.0.md`。
+> CHANGELOG 记「已发生的发布」，本文件记「事情的当前状态」。模板见 `D:/code/CODE/AI-Documents/模板/TASKS1.0.md`。
 > 建立：2026-10-16
 
 ## 一、正在搞
