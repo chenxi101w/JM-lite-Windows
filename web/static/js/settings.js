@@ -455,6 +455,38 @@ window.JM = window.JM || {};
       refreshSubs();
     });
 
+    /* ── 关于：检查更新（GitHub Releases，不走自建服务器）── */
+    (function initUpdateCheck() {
+      var btn = $('btnCheckUpdate');
+      if (!btn) return;
+      var row = $('aboutUpdateRow');
+      var txt = $('aboutUpdateText');
+      btn.addEventListener('click', async function () {
+        btn.disabled = true;
+        var old = btn.textContent;
+        btn.textContent = '检查中…';
+        try {
+          var r = await api('/api/update/check?force=1');
+          var d = (r && r.data) || {};
+          row.hidden = false;
+          if (!r || !r.success || !d.success) {
+            txt.textContent = '检查失败：' + ((d && d.error) || (r && r.message) || '网络不通');
+          } else if (d.has_update) {
+            txt.innerHTML = '发现新版本 <b>' + esc(d.latest) + '</b>（当前 ' + esc(d.current) +
+              '）· <a href="' + esc(d.url) + '" target="_blank" rel="noreferrer">下载</a>';
+          } else {
+            txt.textContent = '已是最新版本 ' + d.current;
+          }
+        } catch (e) {
+          row.hidden = false;
+          txt.textContent = '检查失败：' + (e && e.message ? e.message : e);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = old;
+        }
+      });
+    })();
+
     /* ── 关于 ─────────────────────────────────────────── */
     api('/api/about').then(function (r) {
       if (!r.success || !r.data) return;

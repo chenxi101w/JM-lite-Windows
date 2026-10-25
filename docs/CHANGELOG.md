@@ -1,5 +1,9 @@
 # 更新日志（CHANGELOG）
 
+2026-10-25 2.15.0
+检查更新改走 GitHub Releases（不再碰自建服务器）：新增 `core/services/updater.py` + `GET /api/update/check`，关于页加「检查更新」按钮；匿名 api.github.com、10 分钟缓存、异常降级不打断启动
+高分屏适配：启动前声明 per-monitor DPI v2（`_enable_hidpi()`），125%/150% 缩放下不再发虚（Windows 刷新率由 DWM 直出，无需手动请求）
+
 2026-10-13 2.14.0
 移植准则试运行项目（project/test）的全部重构成果（行为等价移植，功能面不变：54 条 API 路由、7 个页面）
 后端：core/app.py 1510 行拆为 43 行应用工厂 + core/web/ 蓝图包（8 文件）；新增 core/logging_setup.py 统一日志，全项目清除裸 print 78 处

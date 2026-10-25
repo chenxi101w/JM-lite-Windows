@@ -126,6 +126,17 @@ def api_about():
     })
 
 
+@bp.get("/api/update/check")
+def api_update_check():
+    """检查更新：只走 GitHub Releases（匿名 API，10 分钟缓存）。force=1 绕过缓存。"""
+    from core.services.updater import check_update
+    try:
+        data = check_update(APP_VERSION, force=(request.args.get("force") == "1"))
+    except Exception as e:  # 兜底：绝不 500
+        return fail(f"{type(e).__name__}: {str(e)[:160]}")
+    return ok(data)
+
+
 @bp.get("/api/settings")
 def api_settings_get():
     return ok(get_all_configs())
